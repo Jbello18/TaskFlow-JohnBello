@@ -97,3 +97,11 @@ TaskFlow maneja cuatro estados explícitos en `TasksViewModel` y `TaskListScreen
   - Datos con formato inválido: *"La API devolvió datos inesperados."*
 - Prevención de envíos duplicados (`isSaving`):** `TasksViewModel` bloquea operaciones simultáneas de escritura (`POST`, `PATCH`, `DELETE`) y deshabilita los botones de acción en las vistas hasta que finalice la petición (`finally`).
 - **Recuperación: ante un fallo de carga, la pantalla principal ofrece el botón Reintentar para repetir la consulta `GET` sin reiniciar la aplicación.
+
+## Pruebas automatizadas
+
+La carpeta `test/` contiene pruebas repetibles sin acceso a red mediante `FakeTaskRepository`:
+
+- `task_model_test.dart`: verifica la conversión desde JSON (`completed` → `isCompleted`) y los valores por defecto de campos ausentes en la API.
+- `tasks_view_model_test.dart`: comprueba el estado vacío (`isEmpty`) ante cero tareas y la asignación de `errorMessage` cuando ocurre un `TaskFailure`.
+- `task_widgets_test.dart`: valida que `TaskFormScreen` rechace títulos vacíos y que `TaskListScreen` dibuje correctamente los estados de vacío y error con acción Reintentar.
