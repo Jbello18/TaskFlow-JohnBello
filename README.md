@@ -87,3 +87,13 @@ TaskFlow maneja cuatro estados explícitos en `TasksViewModel` y `TaskListScreen
 - Actualizar (`PATCH /todos/:id`): desde `TaskDetailScreen`, el diálogo de edición envía el nuevo título mediante `updateTask` y actualiza tanto el detalle como la lista.
 - Eliminar (`DELETE /todos/:id`): tras confirmar en un `AlertDialog`, `deleteTask` envía la petición `DELETE`, elimina la tarea de la lista en pantalla y regresa al listado principal.
 - Limitación de la API de práctica: JSONPlaceholder responde con códigos HTTP exitosos (`201`/`200`) simulando las operaciones de escritura, pero no persiste los cambios en el servidor, al recargar la lista (`GET /todos`) o reiniciar la aplicación, los datos regresan a su estado original.
+
+## Manejo de errores y recuperación
+
+- Excepción de dominio (`TaskFailure`): `RemoteTaskRepository` captura `DioException` y `FormatException` para traducir errores técnicos en mensajes comprensibles según su origen:
+  - Tiempo de espera agotado (`connectionTimeout` / `receiveTimeout`): *"El servidor tardó demasiado."
+  - Respuesta HTTP con código de error (`4xx` / `5xx`): *"La API respondió con HTTP &lt;código&gt;."
+  - Sin conectividad: *"Revisa tu conexión a internet."
+  - Datos con formato inválido: *"La API devolvió datos inesperados."*
+- Prevención de envíos duplicados (`isSaving`):** `TasksViewModel` bloquea operaciones simultáneas de escritura (`POST`, `PATCH`, `DELETE`) y deshabilita los botones de acción en las vistas hasta que finalice la petición (`finally`).
+- **Recuperación: ante un fallo de carga, la pantalla principal ofrece el botón Reintentar para repetir la consulta `GET` sin reiniciar la aplicación.
