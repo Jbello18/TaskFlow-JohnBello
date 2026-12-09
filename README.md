@@ -111,3 +111,9 @@ La carpeta `test/` contiene pruebas repetibles sin acceso a red mediante `FakeTa
 - **Almacenamiento:** `UserPreferences` utiliza `SharedPreferencesAsync` (`shared_preferences`) para guardar y recuperar la clave no sensible `user_name` (con valor por defecto `"Estudiante"`).
 - **Alcance:** se trata únicamente de una preferencia local de visualización en el dispositivo y **no representa una sesión autenticada ni almacena tokens o credenciales**.
 - **Pantalla y uso:** accesible desde la ruta `/settings` (`SettingsScreen`), reflejando el nombre guardado tanto en el formulario de configuración como en el encabezado de `TaskListScreen` tras cerrar y volver a abrir la aplicación.
+
+## Búsqueda, filtros y accesibilidad
+
+- **Lista derivada (`visibleTasks`):** `TasksViewModel` filtra dinámicamente la lista original en memoria según el texto ingresado (`query`, sin distinguir mayúsculas) y el estado (`onlyPending`), sin alterar los datos cargados desde la API.
+- **Controles persistentes (`TaskSearchControls`):** conserva el controlador de búsqueda en un `StatefulWidget` para mantener el foco al escribir e incluye el botón **Limpiar filtros** para restablecer la vista completa.
+- **Accesibilidad:** los botones de icono cuentan con `tooltip` descriptivo, los iconos de estado incluyen `semanticLabel` y las tarjetas expresan el estado tanto con icono como con texto (`Completada` / `Pendiente`), soportando escalado de fuente grande en Android.
