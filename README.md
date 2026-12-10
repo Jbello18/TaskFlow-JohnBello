@@ -117,3 +117,23 @@ La carpeta `test/` contiene pruebas repetibles sin acceso a red mediante `FakeTa
 - **Lista derivada (`visibleTasks`):** `TasksViewModel` filtra dinámicamente la lista original en memoria según el texto ingresado (`query`, sin distinguir mayúsculas) y el estado (`onlyPending`), sin alterar los datos cargados desde la API.
 - **Controles persistentes (`TaskSearchControls`):** conserva el controlador de búsqueda en un `StatefulWidget` para mantener el foco al escribir e incluye el botón **Limpiar filtros** para restablecer la vista completa.
 - **Accesibilidad:** los botones de icono cuentan con `tooltip` descriptivo, los iconos de estado incluyen `semanticLabel` y las tarjetas expresan el estado tanto con icono como con texto (`Completada` / `Pendiente`), soportando escalado de fuente grande en Android.
+
+---
+
+## TaskFlow
+
+- **Problema:** los estudiantes universitarios necesitan organizar sus actividades académicas semanales, distinguir pendientes de entregas completadas y priorizar tareas.
+- **Usuario objetivo:** estudiante universitario que planifica entregas, talleres y evaluaciones.
+
+## Requisitos
+
+- **Flutter SDK** y **Dart SDK** configurados en el sistema.
+- **Android SDK** (Android Studio o herramientas de línea de comandos).
+- **Emulador Android** o **teléfono físico** con depuración USB activada y conexión a Internet.
+
+## Instalación
+
+1. Clonar el repositorio e ingresar a la carpeta del proyecto:
+   ```bash
+   git clone [https://github.com/Jbello18/TaskFlow-JohnBello.git](https://github.com/Jbello18/TaskFlow-JohnBello.git)
+   cd TaskFlow-JohnBello
